@@ -22,6 +22,14 @@ Leaflet is loaded from unpkg CDN (`leaflet@1.9.4`), so the page needs a network 
 - The permutation generator is seeded, so every visitor sees the same p-values.
 - The panel prints n, the weight definition and the permutation count next to every statistic, because with 26 units those are part of reading the number.
 
+## Display
+
+- Choropleth uses quantile classes (five), with the breaks printed in the legend, because a linear ramp on yield put 24 of 26 units in one shade.
+- The change-in-share view uses a diverging scale centred on zero.
+- Units with no data for the selected season and indicator are drawn grey, with a "لا توجد بيانات" legend entry and a tooltip.
+- A dashed country outline (OCHA ADM0) is drawn under the polygons as a static reference. There is no tiled basemap yet; the Sentinel-2 false-colour composite will be added as a single image overlay later.
+- Map fitting uses fractional zoom (`zoomSnap: 0.25`) with `invalidateSize()` on load, on resize and via a ResizeObserver, otherwise Leaflet fits to a container that has not been laid out yet.
+
 ## Data handling rules baked into the page
 
 - Units with no wheat row in a season are excluded from the weights and the statistic. They are not treated as zero. The Red Sea has no wheat row in any season and is grey.
